@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+rust/target/
+*.db
+*.db-wal
+*.db-shm
+dist/
+build/
+*.egg-info/
