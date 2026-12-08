@@ -11,13 +11,13 @@ from pathlib import Path
 
 import uvicorn
 
-from vdr_ooxml_metadata_sanitizer.api import build_demo_leaky_xlsx, create_app, is_valid_license_key
-from vdr_ooxml_metadata_sanitizer.sanitizer import inspect_file, sanitize_bytes, sanitize_file, to_sarif
+from ooxml_scrub.api import build_demo_leaky_xlsx, create_app, is_valid_license_key
+from ooxml_scrub.sanitizer import inspect_file, sanitize_bytes, sanitize_file, to_sarif
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Build CLI argument parser."""
-    parser = argparse.ArgumentParser(prog="vdr-ooxml-sanitizer", description="ECMA-376 / ISO-29500 VDR Sanitizer")
+    parser = argparse.ArgumentParser(prog="ooxml-scrub", description="ECMA-376 / ISO-29500 VDR Sanitizer")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_inspect = sub.add_parser("inspect", help="Inspect an OOXML file without modifying it")

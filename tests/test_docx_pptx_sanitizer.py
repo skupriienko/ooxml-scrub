@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import make_leaky_pptx_bytes
-from vdr_ooxml_metadata_sanitizer.models import RiskCategory
-from vdr_ooxml_metadata_sanitizer.opc import SanitizationError
-from vdr_ooxml_metadata_sanitizer.sanitizer import inspect_file, sanitize_file
+from ooxml_scrub.models import RiskCategory
+from ooxml_scrub.opc import SanitizationError
+from ooxml_scrub.sanitizer import inspect_file, sanitize_file
 
 
 def test_docx_inspect_and_sanitize_tracked_changes_comments_hidden_text(leaky_docx_path: Path) -> None:

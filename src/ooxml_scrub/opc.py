@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-from vdr_ooxml_metadata_sanitizer.models import LeakFinding, OoxmlFormat, RiskCategory, Severity
+from ooxml_scrub.models import LeakFinding, OoxmlFormat, RiskCategory, Severity
 
 MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024
 MAX_COMPRESSION_RATIO = 100.0

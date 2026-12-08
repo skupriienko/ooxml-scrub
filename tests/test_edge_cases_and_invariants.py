@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from tests.conftest import build_zip_bytes
-from vdr_ooxml_metadata_sanitizer.sanitizer import inspect_file, sanitize_file, to_sarif
+from ooxml_scrub.sanitizer import inspect_file, sanitize_file, to_sarif
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
@@ -88,7 +88,7 @@ def test_sarif_v210_structure(leaky_xlsx_path: Path) -> None:
     assert sarif["version"] == "2.1.0"
     assert "$schema" in sarif
     run = sarif["runs"][0]
-    assert run["tool"]["driver"]["name"] == "vdr-ooxml-metadata-sanitizer"
+    assert run["tool"]["driver"]["name"] == "ooxml-scrub"
     assert len(run["results"]) == report.total_findings
 
 

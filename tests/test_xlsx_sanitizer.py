@@ -10,9 +10,9 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import make_leaky_xlsx_bytes
-from vdr_ooxml_metadata_sanitizer.models import RiskCategory
-from vdr_ooxml_metadata_sanitizer.opc import SanitizationError
-from vdr_ooxml_metadata_sanitizer.sanitizer import inspect_file, sanitize_file
+from ooxml_scrub.models import RiskCategory
+from ooxml_scrub.opc import SanitizationError
+from ooxml_scrub.sanitizer import inspect_file, sanitize_file
 
 
 def test_xlsx_inspect_detects_all_leak_categories(leaky_xlsx_path: Path) -> None:

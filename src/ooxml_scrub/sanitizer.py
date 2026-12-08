@@ -8,23 +8,23 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from vdr_ooxml_metadata_sanitizer.docx_sanitizer import process_docx
-from vdr_ooxml_metadata_sanitizer.models import (
+from ooxml_scrub.docx_sanitizer import process_docx
+from ooxml_scrub.models import (
     InspectionReport,
     LeakFinding,
     OoxmlFormat,
     SanitizationCertificate,
     Severity,
 )
-from vdr_ooxml_metadata_sanitizer.opc import (
+from ooxml_scrub.opc import (
     detect_ooxml_format,
     prune_opc_graph,
     read_opc_package,
     scrub_doc_props,
     write_opc_package,
 )
-from vdr_ooxml_metadata_sanitizer.pptx_sanitizer import process_pptx
-from vdr_ooxml_metadata_sanitizer.xlsx_sanitizer import process_xlsx
+from ooxml_scrub.pptx_sanitizer import process_pptx
+from ooxml_scrub.xlsx_sanitizer import process_xlsx
 
 
 def _run_pipeline(
@@ -154,8 +154,8 @@ def to_sarif(report: InspectionReport) -> dict[str, Any]:
             {
                 "tool": {
                     "driver": {
-                        "name": "vdr-ooxml-metadata-sanitizer",
-                        "version": "1.0.0",
+                        "name": "ooxml-scrub",
+                        "version": "1.0.1",
                         "rules": list(rules.values()),
                     }
                 },

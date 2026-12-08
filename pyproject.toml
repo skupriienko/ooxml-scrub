@@ -3,14 +3,14 @@ requires = ["setuptools>=69.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vdr-ooxml-metadata-sanitizer"
-version = "1.0.0"
-description = "ECMA-376 / ISO/IEC 29500 OOXML metadata, hidden sheet, tracked change, and speaker-note sanitizer for Virtual Data Rooms."
+name = "ooxml-scrub"
+version = "1.0.1"
+description = "Stop hidden Excel sheets, tracked Word changes, speaker notes, and author metadata from leaking into Virtual Data Rooms—deterministic ECMA-376 / ISO-29500 OOXML sanitizer."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 authors = [
-    { name = "VDR Security Engineering", email = "security@vdr-sanitizer.example.com" },
+    { name = "VDR Security Engineering", email = "security@ooxml-scrubr.example.com" },
 ]
 dependencies = [
     "fastapi>=0.115.0",
@@ -19,15 +19,18 @@ dependencies = [
     "uvicorn>=0.32.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/ooxml-scrub"
+Repository = "https://github.com/skupriienko/ooxml-scrub"
+
 [project.scripts]
-vdr-ooxml-sanitizer = "vdr_ooxml_metadata_sanitizer.cli:main"
-vdr-sanitize = "vdr_ooxml_metadata_sanitizer.cli:main"
+ooxml-scrub = "ooxml_scrub.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-vdr_ooxml_metadata_sanitizer = ["py.typed"]
+ooxml_scrub = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -42,7 +45,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "W"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/conftest.py" = ["E501"]
-"src/vdr_ooxml_metadata_sanitizer/ui.py" = ["E501"]
+"src/ooxml_scrub/ui.py" = ["E501"]
 
 [tool.mypy]
 strict = true
@@ -50,3 +53,7 @@ warn_unreachable = true
 warn_unused_ignores = true
 disallow_any_generics = true
 plugins = ["pydantic.mypy"]
+
+[tool.mutmut]
+paths_to_mutate = ["src/ooxml_scrub/"]
+tests_dir = ["tests/"]

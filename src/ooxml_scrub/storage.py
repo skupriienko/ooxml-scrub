@@ -8,7 +8,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from vdr_ooxml_metadata_sanitizer.models import SanitizationCertificate
+from ooxml_scrub.models import SanitizationCertificate
 
 
 class CertificateVault:

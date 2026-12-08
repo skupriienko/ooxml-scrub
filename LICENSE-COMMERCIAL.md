@@ -12,4 +12,4 @@ This Commercial License applies to organizations with **200 or more employees** 
 - **Zero-Retention Guarantee:** Uploaded OOXML documents are processed strictly in memory; only cryptographic `SHA-256` `SanitizationCertificate` records are persisted to the WORM SQLite WAL vault.
 
 ## 3. Offline Air-Gapped Verification
-Air-gapped deal rooms can verify license keys offline using `vdr-ooxml-sanitizer verify-license <key>` or `POST /v1/license/verify` without outbound network calls.
+Air-gapped deal rooms can verify license keys offline using `ooxml-scrub verify-license <key>` or `POST /v1/license/verify` without outbound network calls.

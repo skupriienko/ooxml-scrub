@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
-from vdr_ooxml_metadata_sanitizer.models import LeakFinding, RiskCategory, Severity
-from vdr_ooxml_metadata_sanitizer.opc import REL_NS, W_NS, parse_xml_safe, serialize_xml
+from ooxml_scrub.models import LeakFinding, RiskCategory, Severity
+from ooxml_scrub.opc import REL_NS, W_NS, parse_xml_safe, serialize_xml
 
 REVISION_CHANGE_TAGS = (
     f"{{{W_NS}}}rPrChange",

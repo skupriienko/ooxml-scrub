@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from vdr_ooxml_metadata_sanitizer.api import build_demo_leaky_xlsx  # noqa: E402
-from vdr_ooxml_metadata_sanitizer.sanitizer import inspect_bytes, sanitize_bytes  # noqa: E402
+from ooxml_scrub.api import build_demo_leaky_xlsx  # noqa: E402
+from ooxml_scrub.sanitizer import inspect_bytes, sanitize_bytes  # noqa: E402
 
 
 def main() -> None:

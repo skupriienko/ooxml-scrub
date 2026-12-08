@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "vdr-ooxml-guard"
-version = "1.0.0"
+name = "ooxml-scrub-guard"
+version = "1.0.1"

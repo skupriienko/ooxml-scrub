@@ -15,9 +15,9 @@ OOXML files (`.xlsx`, `.docx`, `.pptx`) are ZIP containers governed by **ECMA-37
 
 ## 4. Language Runtime & Stdlib Implementation
 - **Python 3.11+ Stdlib:** Uses `zipfile.ZipFile` for bounded in-memory extraction, `xml.etree.ElementTree` gated by pre-parse `<!DOCTYPE`/`<!ENTITY` byte scanning, `hashlib.sha256` for cryptographic attestation, `hmac.compare_digest` for Paddle webhook verification, and `sqlite3` with `contextlib.closing` + `PRAGMA journal_mode=WAL` for WORM audit storage.
-- **Rust 2021 Guard (`vdr-ooxml-guard`):** Zero-dependency `rust/src/lib.rs` provides a memory-safe Zip-Slip path validator, case-insensitive XXE byte scanner, and OOXML leak signature scanner.
+- **Rust 2021 Guard (`ooxml-scrub-guard`):** Zero-dependency `rust/src/lib.rs` provides a memory-safe Zip-Slip path validator, case-insensitive XXE byte scanner, and OOXML leak signature scanner.
 
 ## 5. SDK / Package Use Cases & Edge Cases
 - **All-Hidden Guard:** Refuses to sanitize `.xlsx` or `.pptx` files where every worksheet or slide is hidden, preventing invalid empty workbooks/decks.
-- **CLI & CI/CD Integration:** `vdr-ooxml-sanitizer inspect <file> --sarif` emits SARIF v2.1.0 for automated VDR pre-upload gates.
+- **CLI & CI/CD Integration:** `ooxml-scrub inspect <file> --sarif` emits SARIF v2.1.0 for automated VDR pre-upload gates.
 - **MCP Integration:** `POST /mcp` exposes `inspect_ooxml` and `sanitize_ooxml` over JSON-RPC 2.0 for AI-assisted deal room workflows.

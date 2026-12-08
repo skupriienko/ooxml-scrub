@@ -9,13 +9,13 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import build_zip_bytes, make_leaky_xlsx_bytes
-from vdr_ooxml_metadata_sanitizer.opc import (
+from ooxml_scrub.opc import (
     MAX_UNCOMPRESSED_BYTES,
     SecurityViolationError,
     inspect_archive,
     validate_archive_entry_path,
 )
-from vdr_ooxml_metadata_sanitizer.sanitizer import sanitize_file
+from ooxml_scrub.sanitizer import sanitize_file
 
 
 @pytest.mark.parametrize(

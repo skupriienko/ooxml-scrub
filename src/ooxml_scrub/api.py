@@ -15,10 +15,10 @@ from fastapi import FastAPI, File, Header, HTTPException, Request, Response, Upl
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from vdr_ooxml_metadata_sanitizer.opc import SanitizationError, SecurityViolationError
-from vdr_ooxml_metadata_sanitizer.sanitizer import inspect_bytes, sanitize_bytes
-from vdr_ooxml_metadata_sanitizer.storage import CertificateVault
-from vdr_ooxml_metadata_sanitizer.ui import CSP_HEADER, UI_CSS, UI_HTML, UI_JS
+from ooxml_scrub.opc import SanitizationError, SecurityViolationError
+from ooxml_scrub.sanitizer import inspect_bytes, sanitize_bytes
+from ooxml_scrub.storage import CertificateVault
+from ooxml_scrub.ui import CSP_HEADER, UI_CSS, UI_HTML, UI_JS
 
 
 class LicenseVerifyRequest(BaseModel):
@@ -140,7 +140,7 @@ def _require_license_if_enforced(license_header: str | None) -> None:
 def create_app(db_path: Path | str | None = None) -> FastAPI:
     """Create the configured FastAPI application."""
     vault = CertificateVault(db_path or Path.home() / ".vdr_ooxml_sanitizer" / "certificates.db")
-    app = FastAPI(title="VDR OOXML Metadata Sanitizer", version="1.0.0")
+    app = FastAPI(title="VDR OOXML Metadata Sanitizer", version="1.0.1")
 
     @app.get("/", response_class=HTMLResponse)
     def get_ui() -> Response:
@@ -167,7 +167,7 @@ def create_app(db_path: Path | str | None = None) -> FastAPI:
 
     @app.get("/health")
     def health() -> dict[str, str]:
-        return {"status": "ok", "version": "1.0.0"}
+        return {"status": "ok", "version": "1.0.1"}
 
     @app.get("/v1/demo/leaky-xlsx")
     def demo_leaky_xlsx() -> Response:

@@ -15,9 +15,9 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore", DeprecationWarning)
     from fastapi.testclient import TestClient
 
-from vdr_ooxml_metadata_sanitizer.api import create_app
-from vdr_ooxml_metadata_sanitizer.cli import main as cli_main
-from vdr_ooxml_metadata_sanitizer.storage import CertificateVault
+from ooxml_scrub.api import create_app
+from ooxml_scrub.cli import main as cli_main
+from ooxml_scrub.storage import CertificateVault
 
 
 def test_ui_endpoints_strict_csp_and_no_inline_xss(tmp_path: Path) -> None:
@@ -140,7 +140,7 @@ def test_worm_vault_blocks_mutation_and_cli_verify_license(tmp_path: Path, capsy
     import sqlite3
 
     from tests.conftest import make_leaky_xlsx_bytes
-    from vdr_ooxml_metadata_sanitizer.sanitizer import sanitize_bytes
+    from ooxml_scrub.sanitizer import sanitize_bytes
 
     db_path = tmp_path / "worm.db"
     vault = CertificateVault(db_path)
