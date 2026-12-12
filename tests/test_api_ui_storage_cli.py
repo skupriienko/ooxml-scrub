@@ -139,8 +139,8 @@ def test_worm_vault_blocks_mutation_and_cli_verify_license(tmp_path: Path, capsy
     import contextlib
     import sqlite3
 
-    from tests.conftest import make_leaky_xlsx_bytes
     from ooxml_scrub.sanitizer import sanitize_bytes
+    from tests.conftest import make_leaky_xlsx_bytes
 
     db_path = tmp_path / "worm.db"
     vault = CertificateVault(db_path)

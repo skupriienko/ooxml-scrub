@@ -140,7 +140,7 @@ def _require_license_if_enforced(license_header: str | None) -> None:
 def create_app(db_path: Path | str | None = None) -> FastAPI:
     """Create the configured FastAPI application."""
     vault = CertificateVault(db_path or Path.home() / ".vdr_ooxml_sanitizer" / "certificates.db")
-    app = FastAPI(title="VDR OOXML Metadata Sanitizer", version="1.0.1")
+    app = FastAPI(title="VDR OOXML Metadata Sanitizer", version="1.0.2")
 
     @app.get("/", response_class=HTMLResponse)
     def get_ui() -> Response:
@@ -167,7 +167,7 @@ def create_app(db_path: Path | str | None = None) -> FastAPI:
 
     @app.get("/health")
     def health() -> dict[str, str]:
-        return {"status": "ok", "version": "1.0.1"}
+        return {"status": "ok", "version": "1.0.2"}
 
     @app.get("/v1/demo/leaky-xlsx")
     def demo_leaky_xlsx() -> Response:

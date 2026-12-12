@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from tests.conftest import build_zip_bytes, make_leaky_xlsx_bytes
 from ooxml_scrub.opc import (
     MAX_UNCOMPRESSED_BYTES,
     SecurityViolationError,
@@ -16,6 +15,7 @@ from ooxml_scrub.opc import (
     validate_archive_entry_path,
 )
 from ooxml_scrub.sanitizer import sanitize_file
+from tests.conftest import build_zip_bytes, make_leaky_xlsx_bytes
 
 
 @pytest.mark.parametrize(

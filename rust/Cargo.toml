@@ -1,6 +1,6 @@
 [package]
 name = "ooxml-scrub-guard"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 license = "Apache-2.0"
 description = "Zero-dependency Rust Zip-Slip path guard, XXE/DOCTYPE byte scanner, and OOXML leak signature scanner."

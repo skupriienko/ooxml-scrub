@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from tests.conftest import build_zip_bytes
 from ooxml_scrub.sanitizer import inspect_file, sanitize_file, to_sarif
+from tests.conftest import build_zip_bytes
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")

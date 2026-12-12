@@ -155,7 +155,7 @@ def to_sarif(report: InspectionReport) -> dict[str, Any]:
                 "tool": {
                     "driver": {
                         "name": "ooxml-scrub",
-                        "version": "1.0.1",
+                        "version": "1.0.2",
                         "rules": list(rules.values()),
                     }
                 },

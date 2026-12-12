@@ -11,7 +11,7 @@ from ooxml_scrub.models import (
 from ooxml_scrub.opc import SanitizationError, SecurityViolationError
 from ooxml_scrub.sanitizer import inspect_bytes, inspect_file, sanitize_bytes, sanitize_file, to_sarif
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "InspectionReport",

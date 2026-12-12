@@ -10,3 +10,12 @@ rust/target/
 dist/
 build/
 *.egg-info/
+
+*$py.class
+.mutmut-cache
+mutants/
+target/
+.coverage
+htmlcov/
+.venv/
+venv/
