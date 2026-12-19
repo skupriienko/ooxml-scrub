@@ -196,13 +196,12 @@ def process_xlsx(parts: dict[str, bytes], *, sanitize: bool) -> tuple[list[LeakF
             if sanitize:
                 parts.pop(part_name, None)
                 removed_parts.add(part_name)
-        elif part_name.startswith("xl/pivotCache/pivotCacheDefinition") and part_name.endswith(".xml"):
-            if sanitize:
-                pdef_root = parse_xml_safe(parts[part_name], part_name)
-                pdef_root.attrib["saveData"] = "0"
-                pdef_root.attrib["refreshOnLoad"] = "1"
-                parts[part_name] = serialize_xml(pdef_root, default_namespace=S_NS)
-                modified_parts.append(part_name)
+        elif part_name.startswith("xl/pivotCache/pivotCacheDefinition") and part_name.endswith(".xml") and sanitize:
+            pdef_root = parse_xml_safe(parts[part_name], part_name)
+            pdef_root.attrib["saveData"] = "0"
+            pdef_root.attrib["refreshOnLoad"] = "1"
+            parts[part_name] = serialize_xml(pdef_root, default_namespace=S_NS)
+            modified_parts.append(part_name)
 
     # 6. Comments, threaded comments, persons, printer settings, customXml
     for part_name in sorted(list(parts.keys())):

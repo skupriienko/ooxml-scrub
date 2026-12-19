@@ -22,7 +22,7 @@ def main() -> None:
 
     post_report = inspect_bytes(clean_bytes, filename="deal_model.sanitized.xlsx")
     print(f"post_scrub_findings={post_report.total_findings}")
-    assert post_report.total_findings == 0
+    assert post_report.total_findings == 0  # noqa: S101
 
 
 if __name__ == "__main__":

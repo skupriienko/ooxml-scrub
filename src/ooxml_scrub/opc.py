@@ -75,7 +75,7 @@ def parse_xml_safe(xml_bytes: bytes, part_path: str) -> ET.Element:
     """Parse XML bytes after verifying absence of XXE/DOCTYPE declarations."""
     assert_no_xxe(xml_bytes, part_path)
     try:
-        return ET.fromstring(xml_bytes)
+        return ET.fromstring(xml_bytes)  # nosec B314
     except ET.ParseError as exc:
         raise SanitizationError(f"Malformed XML in {part_path}: {exc}") from exc
 
