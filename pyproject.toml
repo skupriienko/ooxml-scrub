@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ooxml-scrub"
+version = "1.0.2"
+description = "Stop hidden Excel sheets, tracked Word changes, speaker notes, and author metadata from leaking into Virtual Data Rooms—deterministic ECMA-376 / ISO-29500 OOXML sanitizer."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "VDR Security Engineering", email = "61395455+skupriienko@users.noreply.github.com" },
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.9.0",
+    "python-multipart>=0.0.12",
+    "uvicorn>=0.32.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/ooxml-scrub"
+Repository = "https://github.com/skupriienko/ooxml-scrub"
+
+[project.scripts]
+ooxml-scrub = "ooxml_scrub.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ooxml_scrub = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-W error"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E501"]
+"src/ooxml_scrub/ui.py" = ["E501"]
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+warn_unused_ignores = true
+disallow_any_generics = true
+plugins = ["pydantic.mypy"]
+
+[tool.mutmut]
+paths_to_mutate = ["src/ooxml_scrub/"]
+tests_dir = ["tests/"]
